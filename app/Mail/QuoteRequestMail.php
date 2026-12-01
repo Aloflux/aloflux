@@ -34,10 +34,8 @@ class QuoteRequestMail extends Mailable
             with: [
                 'name' => $this->data['name'],
                 'email' => $this->data['email'],
-                'company' => $this->data['company'] ?? null,
                 'projectType' => $this->data['project_type'],
-                'proposedBudget' => $this->data['proposed_budget'],
-                'timeline' => $this->data['timeline'] ?? null,
+                'proposedBudget' => $this->data['proposed_budget'] ?? 'Not specified',
                 'projectDescription' => $this->data['project_description'],
             ],
         );

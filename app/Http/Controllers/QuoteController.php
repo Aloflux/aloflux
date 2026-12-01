@@ -21,7 +21,7 @@ class QuoteController extends Controller
         $type = $request->query('type');
 
         return view('quote', [
-            'selectedType' => in_array($type, QuoteForm::projectTypes(), true) ? $type : null,
+            'selectedType' => in_array($type, QuoteForm::projectTypes(), true) ? $type : QuoteForm::GENERAL,
         ]);
     }
 
@@ -41,10 +41,8 @@ class QuoteController extends Controller
         $validator = Validator::make($request->all(), [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255'],
-            'company' => ['nullable', 'string', 'max:255'],
-            'project_type' => ['required', 'string', Rule::in(QuoteForm::projectTypes())],
-            'proposed_budget' => ['required', 'string', Rule::in(QuoteForm::BUDGETS)],
-            'timeline' => ['nullable', 'string', Rule::in(QuoteForm::TIMELINES)],
+            'project_type' => ['nullable', 'string', Rule::in(QuoteForm::projectTypes())],
+            'proposed_budget' => ['nullable', 'string', Rule::in(QuoteForm::BUDGETS)],
             'project_description' => ['required', 'string', 'max:5000'],
         ]);
 
@@ -53,9 +51,9 @@ class QuoteController extends Controller
         }
 
         $validated = $validator->validated();
+        $validated['project_type'] ??= QuoteForm::GENERAL;
         $spamScore = $spamFilter->spamScore(
             $validated['name'],
-            $validated['company'] ?? '',
             $validated['project_description'],
         );
 
@@ -110,7 +108,6 @@ class QuoteController extends Controller
             'ip' => $request->ip(),
             'name' => $request->input('name'),
             'email' => $request->input('email'),
-            'company' => $request->input('company'),
             'project_type' => $request->input('project_type'),
             'proposed_budget' => $request->input('proposed_budget'),
             'project_description' => is_string($description) ? mb_substr($description, 0, 500) : null,

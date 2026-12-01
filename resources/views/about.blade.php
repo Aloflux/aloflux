@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'About Aloflux | Custom Software, Automation and AI Solutions')
-@section('meta_description', 'About Aloflux: who we are, how we work, and why growing businesses choose us as their technology partner.')
+@section('meta_description', 'About Aloflux: who we are, how we work, and why growing businesses in the UK, Europe, Africa, and worldwide choose us as their technology partner.')
 @section('og_title', 'About Aloflux')
 @section('og_description', 'Meet Aloflux, the UK technology partner behind custom platforms, automation, and managed IT for growing businesses.')
 
@@ -48,7 +48,7 @@
                 <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Our Story</h2>
                 <div class="space-y-5 text-lg text-gray-600 leading-relaxed">
                     <p>
-                        Aloflux exists to give smaller organisations the engineering depth usually reserved for large companies. We work with clients across the UK and Europe and take ownership of each system from the first workshop to long after launch.
+                        Aloflux exists to give smaller organisations the engineering depth usually reserved for large companies. We work with clients across the UK, Europe, Africa, and beyond, and take ownership of each system from the first workshop to long after launch.
                     </p>
                     <p>
                         Alongside client projects, we build and run our own software products, so we know what it takes to keep a platform reliable once real users depend on it. That experience shapes every system we deliver.
@@ -65,10 +65,11 @@
                     $facts = [
                         ['icon' => 'bx-buildings', 'label' => 'Company', 'value' => 'Aloflux Ltd, a UK private limited company'],
                         ['icon' => 'bx-map', 'label' => 'Registered office', 'value' => '128 City Road, London EC1V 2NX'],
-                        ['icon' => 'bx-group', 'label' => 'Team', 'value' => 'London and Kampala'],
-                        ['icon' => 'bx-world', 'label' => 'Clients', 'value' => 'SMEs, startups, and NGOs across the UK and Europe'],
+                        ['icon' => 'bx-group', 'label' => 'Team', 'value' => 'Distributed and remote first, working across time zones'],
+                        ['icon' => 'bx-world', 'label' => 'Clients', 'value' => 'SMEs, startups, and NGOs in the UK, Europe, Africa, and worldwide'],
                         // ['icon' => 'bx-file', 'label' => 'Contracts', 'value' => 'Governed by UK law'],
                         ['icon' => 'bx-envelope', 'label' => 'Contact', 'value' => 'info@aloflux.com'],
+                        ['icon' => 'bx-phone', 'label' => 'Phone', 'value' => '+44(0)7468 114648'],
                     ];
                 @endphp
                 <dl class="divide-y divide-gray-200">
@@ -86,6 +87,42 @@
         </div>
     </section>
 
+    <!-- Where We Work -->
+    <section class="py-16 md:py-20 px-4 sm:px-6 lg:px-8 bg-navy">
+        <div class="max-w-7xl mx-auto">
+            <div class="max-w-2xl mb-10">
+                <div class="inline-flex items-center gap-2 text-teal text-sm font-bold mb-4 tracking-wide uppercase">
+                    <i class='bx bx-world text-lg'></i>
+                    <span>Global Reach</span>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-3">Where We Work</h2>
+                <p class="text-lg text-gray-300">Headquartered in London, with a distributed team that works remotely across regions, we serve clients wherever they operate. Our working hours overlap with UK, European, and African business days.</p>
+            </div>
+            @php
+                $regions = [
+                    ['icon' => 'bx-buildings', 'badge' => 'Headquarters', 'title' => 'United Kingdom', 'text' => 'Our registered home in London. UK contracts, invoicing, and a direct point of contact for clients across the country.'],
+                    ['icon' => 'bx-euro', 'badge' => 'Same day hours', 'title' => 'Europe', 'text' => 'Businesses and NGOs across Europe, working within one or two hours of our team for easy collaboration.'],
+                    ['icon' => 'bx-code-block', 'badge' => 'Local know how', 'title' => 'Africa', 'text' => 'Platforms for organisations across the continent, built by people who understand local payment systems, regulation, and connectivity.'],
+                    ['icon' => 'bx-globe', 'badge' => 'Remote delivery', 'title' => 'Rest of the World', 'text' => 'North America, the Middle East, Asia, and beyond. If you can join a video call, we can work together.'],
+                ];
+            @endphp
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                @foreach ($regions as $region)
+                    <div class="rounded-xl border border-white/10 bg-white/5 p-6">
+                        <div class="flex items-center justify-between gap-3 mb-5">
+                            <div class="w-11 h-11 bg-teal/15 rounded-lg flex items-center justify-center shrink-0">
+                                <i class='bx {{ $region['icon'] }} text-2xl text-teal'></i>
+                            </div>
+                            <span class="px-2.5 py-1 bg-teal/15 text-teal text-xs font-semibold rounded-full whitespace-nowrap">{{ $region['badge'] }}</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">{{ $region['title'] }}</h3>
+                        <p class="text-sm text-gray-300 leading-relaxed">{{ $region['text'] }}</p>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
     <!-- Why Aloflux -->
     <section class="py-16 md:py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
         <div class="max-w-7xl mx-auto">
@@ -97,7 +134,7 @@
                 $reasons = [
                     ['icon' => 'bx-flag', 'title' => 'UK Company, UK Contracts', 'text' => 'Registered in the UK, with contracts, invoicing, and legal jurisdiction under UK law.'],
                     ['icon' => 'bx-code-alt', 'title' => 'Senior Engineering', 'text' => 'Experienced engineers who write maintainable, documented code that is easy to hand over.'],
-                    ['icon' => 'bx-pound', 'title' => 'Competitive Pricing', 'text' => 'Senior level engineering at rates well below typical UK and European agencies.'],
+                    ['icon' => 'bx-dollar', 'title' => 'Competitive Pricing', 'text' => 'Senior level engineering at rates well below typical UK and European agencies.'],
                     ['icon' => 'bx-support', 'title' => 'Support After Launch', 'text' => 'We stay on after go live with maintenance, hosting, and ongoing development.'],
                 ];
             @endphp

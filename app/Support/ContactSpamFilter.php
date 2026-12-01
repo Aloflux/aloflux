@@ -61,10 +61,10 @@ class ContactSpamFilter
         return null;
     }
 
-    public function spamScore(string $name, string $company, string $description): int
+    public function spamScore(string $name, string $description): int
     {
         $score = 0;
-        $haystack = strtolower($name.' '.$company.' '.$description);
+        $haystack = strtolower($name.' '.$description);
 
         foreach (self::STRONG_PHRASES as $phrase) {
             $pattern = '/\b'.preg_quote($phrase, '/').'\b/i';
@@ -96,9 +96,9 @@ class ContactSpamFilter
         return $score;
     }
 
-    public function isSpam(string $name, string $company, string $description): bool
+    public function isSpam(string $name, string $description): bool
     {
-        return $this->spamScore($name, $company, $description) >= self::SPAM_SCORE;
+        return $this->spamScore($name, $description) >= self::SPAM_SCORE;
     }
 
     private function honeypotFilled(Request $request): bool
