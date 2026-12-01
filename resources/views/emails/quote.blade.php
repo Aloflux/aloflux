@@ -34,7 +34,7 @@
                             <!-- Intro -->
                             <p style="margin: 0 0 6px 0; font-size: 22px; font-weight: 700; color: #05213E;">New quote request</p>
                             <p style="margin: 0 0 32px 0; font-size: 15px; color: #666666;">
-                                From <strong style="color: #05213E;">{{ $name }}</strong>@if($company), <strong style="color: #05213E;">{{ $company }}</strong>@endif
+                                From <strong style="color: #05213E;">{{ $name }}</strong>
                             </p>
 
                             <!-- Divider -->
@@ -54,14 +54,6 @@
                                         <p style="margin: 0; font-size: 15px; font-weight: 600; color: #05213E;">{{ $proposedBudget }}</p>
                                     </td>
                                 </tr>
-                                @if($timeline)
-                                <tr>
-                                    <td colspan="2" style="padding-top: 20px; vertical-align: top;">
-                                        <p style="margin: 0 0 4px 0; font-size: 11px; font-weight: 600; color: #999999; text-transform: uppercase; letter-spacing: 0.8px;">Timeline</p>
-                                        <p style="margin: 0; font-size: 15px; font-weight: 600; color: #05213E;">{{ $timeline }}</p>
-                                    </td>
-                                </tr>
-                                @endif
                             </table>
 
                             <!-- Divider -->
@@ -98,13 +90,6 @@
                                         <a href="mailto:{{ $email }}" style="color: #145C5D; text-decoration: none;">{{ $email }}</a>
                                     </td>
                                 </tr>
-                                @if($company)
-                                <tr>
-                                    <td style="font-size: 15px; color: #333333;">
-                                        <strong style="color: #05213E;">Company:</strong> {{ $company }}
-                                    </td>
-                                </tr>
-                                @endif
                             </table>
 
                             <!-- CTA -->

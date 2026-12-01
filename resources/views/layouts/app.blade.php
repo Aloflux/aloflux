@@ -57,6 +57,7 @@
         "contactPoint": {
             "@@type": "ContactPoint",
             "email": "info@aloflux.com",
+            "telephone": "+44(0)7468 114648",
             "contactType": "customer service",
             "availableLanguage": "English"
         },
@@ -104,7 +105,6 @@
                     <a href="/about" class="{{ $activePage === 'about' ? 'text-teal-ink' : 'text-gray-700 hover:text-navy' }} font-medium transition-colors">About Us</a>
                     <a href="/services" class="{{ $activePage === 'services' ? 'text-teal-ink' : 'text-gray-700 hover:text-navy' }} font-medium transition-colors">Services</a>
                     <a href="/marketplace" class="{{ $activePage === 'marketplace' ? 'text-teal-ink' : 'text-gray-700 hover:text-navy' }} font-medium transition-colors">Marketplace</a>
-                    <a href="/#projects" class="text-gray-700 hover:text-navy font-medium transition-colors">Projects</a>
                     <a href="/quote" class="px-6 py-2.5 bg-teal text-navy rounded-full font-semibold hover:bg-teal-dark transition-colors">
                         Get A Quote
                     </a>
@@ -121,7 +121,6 @@
                 <a href="/about" class="block px-4 py-2 {{ $activePage === 'about' ? 'text-teal-ink bg-teal/10 font-semibold' : 'text-gray-700 hover:bg-gray-50' }} rounded-lg">About Us</a>
                 <a href="/services" class="block px-4 py-2 {{ $activePage === 'services' ? 'text-teal-ink bg-teal/10 font-semibold' : 'text-gray-700 hover:bg-gray-50' }} rounded-lg">Services</a>
                 <a href="/marketplace" class="block px-4 py-2 {{ $activePage === 'marketplace' ? 'text-teal-ink bg-teal/10 font-semibold' : 'text-gray-700 hover:bg-gray-50' }} rounded-lg">Marketplace</a>
-                <a href="/#projects" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 rounded-lg">Projects</a>
                 <a href="/quote" class="block px-4 py-2 bg-teal text-navy rounded-lg font-semibold text-center">Get A Quote</a>
             </div>
         </div>
@@ -160,7 +159,6 @@
                     <ul class="space-y-2.5 text-gray-300 text-sm">
                         <li><a href="/about" class="hover:text-teal transition-colors">About Us</a></li>
                         <li><a href="/marketplace" class="hover:text-teal transition-colors">Marketplace</a></li>
-                        <li><a href="/#projects" class="hover:text-teal transition-colors">Our Work</a></li>
                         <li><a href="/#how-we-work" class="hover:text-teal transition-colors">How We Work</a></li>
                         <li><a href="/quote" class="hover:text-teal transition-colors">Get a Quote</a></li>
                     </ul>
@@ -170,9 +168,17 @@
                 <div>
                     <h4 class="text-sm font-bold uppercase tracking-widest text-gray-300 mb-4">Contact</h4>
                     <ul class="space-y-3 text-gray-300 text-sm">
-                        <li class="flex items-center gap-2">
-                            <i class='bx bx-envelope text-lg text-teal'></i>
-                            info@aloflux.com
+                        <li>
+                            <a href="mailto:info@aloflux.com" class="flex items-center gap-2 hover:text-white">
+                                <i class='bx bx-envelope text-lg text-teal'></i>
+                                info@aloflux.com
+                            </a>
+                        </li>
+                        <li>
+                            <a href="tel:+447468114648" class="flex items-center gap-2 hover:text-white">
+                                <i class='bx bx-phone text-lg text-teal'></i>
+                                +44(0)7468 114648
+                            </a>
                         </li>
                         <li class="flex items-start gap-2">
                             <i class='bx bx-map text-lg text-teal'></i>

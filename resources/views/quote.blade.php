@@ -44,46 +44,29 @@
                         </div>
                     </div>
 
-                    <div>
-                        <label for="company" class="form-label">Company or Organisation</label>
-                        <input type="text" id="company" name="company" value="{{ old('company') }}" autocomplete="organization" placeholder="Your company name" class="form-field">
-                    </div>
+                    @php $chosenType = old('project_type', $selectedType); @endphp
+                    <input type="hidden" name="project_type" value="{{ $chosenType }}">
 
-                    <div class="border-t border-gray-200 pt-6">
-                        <p class="text-sm font-bold text-gray-600 uppercase tracking-widest mb-5">Project Details</p>
-
-                        <div class="grid md:grid-cols-3 gap-6">
-                            <div>
-                                <label for="project_type" class="form-label">Project Type <span class="text-teal-ink" aria-hidden="true">*</span></label>
-                                <select id="project_type" name="project_type" required class="form-field">
-                                    @php $chosenType = old('project_type', $selectedType); @endphp
-                                    <option value="" disabled @selected(! $chosenType)>Select a service</option>
-                                    @foreach (\App\Support\QuoteForm::projectTypes() as $type)
-                                        <option value="{{ $type }}" @selected($chosenType === $type)>{{ $type }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-
-                            <div>
-                                <label for="proposed_budget" class="form-label">Budget <span class="text-teal-ink" aria-hidden="true">*</span></label>
-                                <select id="proposed_budget" name="proposed_budget" required class="form-field">
-                                    <option value="" disabled @selected(! old('proposed_budget'))>Select a range</option>
+                    <div class="grid md:grid-cols-2 gap-6 items-end">
+                        <div>
+                            <label for="proposed_budget" class="form-label">Budget <span class="font-normal text-gray-500">(optional)</span></label>
+                            <div class="form-select-wrap">
+                                <span class="form-select-icon" aria-hidden="true"><i class='bx bx-wallet'></i></span>
+                                <select id="proposed_budget" name="proposed_budget" class="form-select">
+                                    <option value="" @selected(! old('proposed_budget'))>Select a range</option>
                                     @foreach (\App\Support\QuoteForm::BUDGETS as $budget)
                                         <option value="{{ $budget }}" @selected(old('proposed_budget') === $budget)>{{ $budget }}</option>
                                     @endforeach
                                 </select>
-                            </div>
-
-                            <div>
-                                <label for="timeline" class="form-label">Timeline</label>
-                                <select id="timeline" name="timeline" class="form-field">
-                                    <option value="" @selected(! old('timeline'))>Not sure yet</option>
-                                    @foreach (\App\Support\QuoteForm::TIMELINES as $timeline)
-                                        <option value="{{ $timeline }}" @selected(old('timeline') === $timeline)>{{ $timeline }}</option>
-                                    @endforeach
-                                </select>
+                                <i class='bx bx-chevron-down form-select-chevron' aria-hidden="true"></i>
                             </div>
                         </div>
+                        @if ($chosenType !== \App\Support\QuoteForm::GENERAL)
+                            <p class="flex items-center gap-2 text-sm text-gray-600 md:pb-4">
+                                <i class='bx bx-purchase-tag text-lg text-teal-ink'></i>
+                                Enquiring about <span class="font-semibold text-gray-900">{{ $chosenType }}</span>
+                            </p>
+                        @endif
                     </div>
 
                     <div>
@@ -121,11 +104,16 @@
                 </div>
 
                 <div class="rounded-xl bg-gray-50 border border-gray-200 p-6">
-                    <h2 class="text-lg font-bold text-gray-900 mb-2">Prefer Email?</h2>
-                    <p class="text-sm text-gray-600 leading-relaxed mb-3">You can also write to us directly with your brief or any questions.</p>
-                    <a href="mailto:info@aloflux.com" class="inline-flex items-center gap-2 font-semibold text-navy hover:text-teal-ink">
-                        <i class='bx bx-envelope text-lg'></i>info@aloflux.com
-                    </a>
+                    <h2 class="text-lg font-bold text-gray-900 mb-2">Prefer to Talk?</h2>
+                    <p class="text-sm text-gray-600 leading-relaxed mb-3">Call us or write to us directly with your brief or any questions.</p>
+                    <div class="flex flex-col gap-2">
+                        <a href="tel:+447468114648" class="inline-flex items-center gap-2 font-semibold text-navy hover:text-teal-ink">
+                            <i class='bx bx-phone text-lg'></i>+44(0)7468 114648
+                        </a>
+                        <a href="mailto:info@aloflux.com" class="inline-flex items-center gap-2 font-semibold text-navy hover:text-teal-ink">
+                            <i class='bx bx-envelope text-lg'></i>info@aloflux.com
+                        </a>
+                    </div>
                 </div>
             </aside>
         </div>

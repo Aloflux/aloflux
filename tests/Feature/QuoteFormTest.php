@@ -8,10 +8,8 @@ function quoteRequest(array $overrides = []): array
     $payload = [
         'name' => 'Jane Smith',
         'email' => 'jane@example.com',
-        'company' => 'Northwind',
         'project_type' => 'Custom Software Development',
-        'proposed_budget' => '£6,000 to £20,000',
-        'timeline' => 'Within 3 months',
+        'proposed_budget' => '$8,000 to $25,000',
         'project_description' => 'We need an internal tool for tracking client projects and invoices.',
         'leave_blank' => '',
         'form_loaded_at' => encrypt((string) now()->subSeconds(30)->timestamp),
@@ -32,19 +30,24 @@ test('a relevant quote request is emailed', function () {
 
     Mail::assertSent(QuoteRequestMail::class, function (QuoteRequestMail $mail) {
         return $mail->data['email'] === 'jane@example.com'
-            && $mail->data['timeline'] === 'Within 3 months'
+            && $mail->data['project_type'] === 'Custom Software Development'
             && ! array_key_exists('leave_blank', $mail->data)
             && ! array_key_exists('form_loaded_at', $mail->data);
     });
 });
 
-test('the timeline is optional', function () {
+test('budget and project type are optional', function () {
     Mail::fake();
 
-    $this->post(route('quote.send'), quoteRequest(['timeline' => '']))
-        ->assertSessionHas('success');
+    $payload = quoteRequest(['proposed_budget' => '']);
+    unset($payload['project_type']);
 
-    Mail::assertSent(QuoteRequestMail::class);
+    $this->post(route('quote.send'), $payload)->assertSessionHas('success');
+
+    Mail::assertSent(QuoteRequestMail::class, function (QuoteRequestMail $mail) {
+        return $mail->data['project_type'] === 'General enquiry'
+            && $mail->render() !== '';
+    });
 });
 
 test('a honeypot quote submission is not emailed', function () {
@@ -110,12 +113,12 @@ test('an unknown project type is rejected', function () {
     Mail::assertNothingSent();
 });
 
-test('an unknown timeline is rejected', function () {
+test('an unknown budget is rejected', function () {
     Mail::fake();
 
     $this->post(route('quote.send'), quoteRequest([
-        'timeline' => 'Yesterday',
-    ]))->assertSessionHasErrors('timeline');
+        'proposed_budget' => 'A million dollars',
+    ]))->assertSessionHasErrors('proposed_budget');
 
     Mail::assertNothingSent();
 });
@@ -144,24 +147,29 @@ test('the quote page renders the form with its spam traps', function () {
     $response->assertOk();
     $response->assertSee('name="leave_blank"', false);
     $response->assertSee('name="form_loaded_at"', false);
-    $response->assertSee('name="timeline"', false);
-    $response->assertSee('Custom Software Development', false);
+    $response->assertSee('name="proposed_budget"', false);
+    $response->assertSee('<input type="hidden" name="project_type" value="General enquiry">', false);
+    $response->assertDontSee('name="company"', false);
+    $response->assertDontSee('name="timeline"', false);
 });
 
-test('a service link preselects its project type', function () {
+test('a service or product link carries its project type', function (string $type) {
     $this->withoutVite();
 
-    $this->get(route('quote', ['type' => 'Enterprise Automation']))
+    $this->get(route('quote', ['type' => $type]))
         ->assertOk()
-        ->assertSee('<option value="Enterprise Automation" selected', false);
-});
+        ->assertSee('<input type="hidden" name="project_type" value="'.$type.'">', false)
+        ->assertSee('Enquiring about', false);
+})->with(['Enterprise Automation', 'Tunzuri']);
 
 test('an unknown type in the link is ignored', function () {
     $this->withoutVite();
 
     $this->get(route('quote', ['type' => 'Something else']))
         ->assertOk()
-        ->assertDontSee('<option value="Something else"', false);
+        ->assertSee('<input type="hidden" name="project_type" value="General enquiry">', false)
+        ->assertDontSee('Something else', false)
+        ->assertDontSee('Enquiring about', false);
 });
 
 test('the quote form is the only form on the site', function () {

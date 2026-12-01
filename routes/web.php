@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\QuoteController;
+use App\Support\ProductCatalog;
 use App\Support\ServiceCatalog;
 use Illuminate\Support\Facades\Route;
 
@@ -19,6 +20,12 @@ Route::get('/services', function () {
 Route::get('/marketplace', function () {
     return view('marketplace');
 })->name('marketplace');
+
+Route::get('/products/{slug}', function (string $slug) {
+    $product = ProductCatalog::find($slug) ?? abort(404);
+
+    return view('product', ['product' => $product]);
+})->name('product.show');
 
 Route::get('/services/{slug}', function (string $slug) {
     if (isset(ServiceCatalog::REDIRECTS[$slug])) {
@@ -44,6 +51,10 @@ Route::get('/sitemap.xml', function () {
         ['loc' => url('/marketplace'), 'changefreq' => 'weekly', 'priority' => '0.8'],
         ['loc' => url('/quote'), 'changefreq' => 'monthly', 'priority' => '0.8'],
     ];
+
+    foreach (array_keys(ProductCatalog::all()) as $slug) {
+        $urls[] = ['loc' => url('/products/'.$slug), 'changefreq' => 'monthly', 'priority' => '0.7'];
+    }
 
     foreach (array_keys(ServiceCatalog::all()) as $slug) {
         $urls[] = ['loc' => url('/services/'.$slug), 'changefreq' => 'monthly', 'priority' => '0.7'];
