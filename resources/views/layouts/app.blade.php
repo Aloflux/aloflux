@@ -26,6 +26,7 @@
 
     {{-- Twitter Card --}}
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@alofluxltd">
     <meta name="twitter:title" content="@yield('og_title', 'Aloflux | Custom Software, Automation and AI Solutions')">
     <meta name="twitter:description" content="@yield('og_description', 'Aloflux builds custom software, enterprise automation, and AI powered solutions for UK and European businesses. High quality engineering at competitive rates.')">
     <meta name="twitter:image" content="@yield('og_image', url('/images/brand/og-image.png'))">
@@ -61,6 +62,10 @@
             "contactType": "customer service",
             "availableLanguage": "English"
         },
+        "sameAs": [
+            "https://x.com/alofluxltd",
+            "https://www.instagram.com/alofluxltd/"
+        ],
         "knowsAbout": [
             "Custom Software Development",
             "Enterprise Automation",
@@ -141,6 +146,14 @@
                     <p class="text-gray-300 leading-relaxed text-sm">
                         Software and automation for growing businesses. Aloflux Ltd is a UK private limited company.
                     </p>
+                    <div class="flex items-center gap-3 mt-5">
+                        <a href="https://x.com/alofluxltd" target="_blank" rel="noopener noreferrer" aria-label="Aloflux on X" class="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center text-gray-300 hover:text-teal hover:border-teal transition-colors">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.9l-5.4-6.9L4.4 22H1.3l8.2-9.4L1 2h7.1l4.9 6.3L18.9 2zm-1.2 18h1.9L6.4 4H4.4l13.3 16z"/></svg>
+                        </a>
+                        <a href="https://www.instagram.com/alofluxltd/" target="_blank" rel="noopener noreferrer" aria-label="Aloflux on Instagram" class="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center text-gray-300 hover:text-teal hover:border-teal transition-colors">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M12 2c2.7 0 3.1 0 4.1.1 1.1 0 1.8.2 2.5.5.7.3 1.2.6 1.8 1.2.6.6.9 1.1 1.2 1.8.3.7.4 1.4.5 2.5 0 1 .1 1.4.1 4.1s0 3.1-.1 4.1c0 1.1-.2 1.8-.5 2.5-.3.7-.6 1.2-1.2 1.8-.6.6-1.1.9-1.8 1.2-.7.3-1.4.4-2.5.5-1 0-1.4.1-4.1.1s-3.1 0-4.1-.1c-1.1 0-1.8-.2-2.5-.5-.7-.3-1.2-.6-1.8-1.2-.6-.6-.9-1.1-1.2-1.8-.3-.7-.4-1.4-.5-2.5 0-1-.1-1.4-.1-4.1s0-3.1.1-4.1c0-1.1.2-1.8.5-2.5.3-.7.6-1.2 1.2-1.8.6-.6 1.1-.9 1.8-1.2.7-.3 1.4-.4 2.5-.5C8.9 2 9.3 2 12 2zm0 1.8c-2.6 0-2.9 0-4 .1-.9 0-1.4.2-1.7.3-.4.2-.7.4-1 .7-.3.3-.5.6-.7 1-.1.3-.3.8-.3 1.7-.1 1.1-.1 1.4-.1 4s0 2.9.1 4c0 .9.2 1.4.3 1.7.2.4.4.7.7 1 .3.3.6.5 1 .7.3.1.8.3 1.7.3 1.1.1 1.4.1 4 .1s2.9 0 4-.1c.9 0 1.4-.2 1.7-.3.4-.2.7-.4 1-.7.3-.3.5-.6.7-1 .1-.3.3-.8.3-1.7.1-1.1.1-1.4.1-4s0-2.9-.1-4c0-.9-.2-1.4-.3-1.7-.2-.4-.4-.7-.7-1-.3-.3-.6-.5-1-.7-.3-.1-.8-.3-1.7-.3-1.1-.1-1.4-.1-4-.1zm0 3.1a5.1 5.1 0 110 10.2 5.1 5.1 0 010-10.2zm0 1.8a3.3 3.3 0 100 6.6 3.3 3.3 0 000-6.6zm5.3-2.3a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z"/></svg>
+                        </a>
+                    </div>
                 </div>
 
                 <!-- Services -->

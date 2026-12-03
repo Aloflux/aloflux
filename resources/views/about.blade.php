@@ -68,17 +68,29 @@
                         ['icon' => 'bx-group', 'label' => 'Team', 'value' => 'Distributed and remote first, working across time zones'],
                         ['icon' => 'bx-world', 'label' => 'Clients', 'value' => 'SMEs, startups, and NGOs in the UK, Europe, Africa, and worldwide'],
                         // ['icon' => 'bx-file', 'label' => 'Contracts', 'value' => 'Governed by UK law'],
-                        ['icon' => 'bx-envelope', 'label' => 'Contact', 'value' => 'info@aloflux.com'],
-                        ['icon' => 'bx-phone', 'label' => 'Phone', 'value' => '+44(0)7468 114648'],
+                        ['icon' => 'bx-envelope', 'label' => 'Contact', 'value' => 'info@aloflux.com', 'href' => 'mailto:info@aloflux.com'],
+                        ['icon' => 'bx-phone', 'label' => 'Phone', 'value' => '+44(0)7468 114648', 'href' => 'tel:+447468114648'],
+                        ['icon' => 'x', 'label' => 'X', 'value' => '@alofluxltd', 'href' => 'https://x.com/alofluxltd'],
+                        ['icon' => 'bxl-instagram', 'label' => 'Instagram', 'value' => '@alofluxltd', 'href' => 'https://www.instagram.com/alofluxltd/'],
                     ];
                 @endphp
                 <dl class="divide-y divide-gray-200">
                     @foreach ($facts as $fact)
                         <div class="flex items-start gap-3 py-3 first:pt-0 last:pb-0">
-                            <i class='bx {{ $fact['icon'] }} text-xl text-teal-ink mt-0.5 shrink-0'></i>
+                            @if ($fact['icon'] === 'x')
+                                <svg viewBox="0 0 24 24" class="w-5 h-5 text-teal-ink mt-0.5 shrink-0" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.9l-5.4-6.9L4.4 22H1.3l8.2-9.4L1 2h7.1l4.9 6.3L18.9 2zm-1.2 18h1.9L6.4 4H4.4l13.3 16z"/></svg>
+                            @else
+                                <i class='bx {{ $fact['icon'] }} text-xl text-teal-ink mt-0.5 shrink-0'></i>
+                            @endif
                             <div>
                                 <dt class="text-xs font-semibold uppercase tracking-wide text-gray-600">{{ $fact['label'] }}</dt>
-                                <dd class="text-gray-900 font-medium">{{ $fact['value'] }}</dd>
+                                <dd class="text-gray-900 font-medium">
+                                    @if (! empty($fact['href']))
+                                        <a href="{{ $fact['href'] }}" @if (str_starts_with($fact['href'], 'http')) target="_blank" rel="noopener noreferrer" @endif class="hover:text-teal-ink">{{ $fact['value'] }}</a>
+                                    @else
+                                        {{ $fact['value'] }}
+                                    @endif
+                                </dd>
                             </div>
                         </div>
                     @endforeach
